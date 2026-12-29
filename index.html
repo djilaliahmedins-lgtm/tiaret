@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>جيلالي أحمد، صوت شباب تيارت</title>
+<meta name="claude:search" content="موقع حملة جيلالي أحمد، مترشح لعضوية المجلس الأعلى للشباب عن ولاية تيارت. يفحص الزائر أهليته للتصويت، يشاهد فيديو التعريف بفصوله، يدير خريطة البرنامج ويرسل أولوياته على واتساب، ويصنع بطاقة مشاركة. موقع حملة بأقسام واضحة ورحلة سينمائية اختيارية،  فيه خريطة تفاعلية للبرنامج وقسم لمشروع رسكلة النفايات.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="افحص في ثوانٍ هل تقدر تصوّت، شوف واش عمل جيلالي أحمد، وابعثلو أولوياتك.">
+<meta name="theme-color" content="#14753b">
+<meta property="og:title" content="جيلالي أحمد، صوت شباب تيارت">
+<meta property="og:description" content="افحص في ثوانٍ هل تقدر تصوّت، وابعث أولوياتك مباشرة للمترشح.">
+<meta property="og:url" content="https://djilaliahmedins-lgtm.github.io/tiaret/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://djilaliahmedins-lgtm.github.io/tiaret/img/og.jpg">
+<link rel="icon" type="image/svg+xml" href="img/mark.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<canvas id="world" aria-hidden="true"></canvas>
+<a class="skip" href="#plan">انتقل إلى المحتوى</a>
+<header id="top"><div class="wrap"><a class="brand" href="#top"><img src="img/mark.svg" width="34" height="42" alt="رمز المجلس الأعلى للشباب"><span>جيلالي أحمد</span></a><nav aria-label="أقسام الموقع"><a href="#trip">المحطات</a><a href="#plan">البرنامج</a><a href="#ai">الذكاء الاصطناعي</a><a href="#recycle">الرسكلة</a><a href="#apps3">التطبيقات</a><a href="#film">الفيديو</a><a href="#contact">اتصل بي</a></nav><button class="sndb" id="sndb" type="button" aria-pressed="false">الصوت<span>: مغلق</span></button><a class="btn lime" id="topCta" href="#check">سجّل</a></div></header>
+<main>
+<section class="hero">
+  <div class="wrap"><div class="poster"><p class="org"><img src="img/mark.svg" width="60" height="74" alt=""><img class="tx" src="img/hcy-text.webp" width="1600" height="414" alt="المجلس الأعلى للشباب"></p>
+    <h1 id="myname" aria-label="جيلالي أحمد"><span aria-hidden="true">جيلالي</span> <span aria-hidden="true">أحمد</span></h1><p class="who">مترشح لتمثيل شباب ولاية تيارت</p>
+    <ul class="chips"><li>34 سنة</li><li>ولاية تيارت</li><li>بلدية وادي ليلي</li><li>العهدة <bdi dir="ltr">2027-2031</bdi></li></ul>
+    <div class="vote" role="timer"><p data-vt></p><ol data-vc></ol></div>
+    <p class="clock"><strong id="left"></strong><span id="leftTxt"></span></p>
+    <div class="row"><a class="btn main big" id="heroCta" href="#check">افحص: هل تقدر تصوّت؟</a><a class="btn soft big" href="rihla.html" data-trip>ادخل رحلة المحطات</a></div></div>
+  <div class="who3d"><div id="heroStage" aria-hidden="true"></div><div class="mebox" id="mebox"><i class="shade" aria-hidden="true"></i><img class="me" src="img/ahmed.webp" width="982" height="1270" alt="جيلالي أحمد ببدلة رسمية" fetchpriority="high"><i class="zls" aria-hidden="true"></i><i class="zlx" aria-hidden="true"></i><i class="lux" aria-hidden="true"></i><i class="foil" aria-hidden="true"></i></div><canvas id="magic" aria-hidden="true"></canvas></div></div></section>
+
+<section class="cv"><div class="wrap"><ul><li><b>ماستر كيمياء فيزيائية المواد</b>جامعة تيارت</li><li><b>خريج المدرسة الوطنية لمهندسي المدينة</b>بتلمسان</li><li><b>مفتش رئيسي</b>للنظافة والنقاوة العمومية والبيئة</li><li><b>رئيس مصلحة الصحة العمومية</b>بلدية تيارت</li><li><b>عضو في جمعية كافل اليتيم</b>مكتب وادي ليلي</li><li><b>مهارات رقمية</b>المونتاج، التصميم، البرمجة، الذكاء الاصطناعي</li></ul></div></section>
+
+<section id="trip" class="tripb"><div class="wrap"><img class="bg" src="img/bg-gate.webp" alt="منظر مرسوم في بلندر لسهول تيارت" loading="lazy"><div class="tcard"><h2>رحلة المحطات</h2><p>سبع محطات من حياة أحمد، من البداية في الجمعيات إلى الترشح. رحلة مصوّرة بالصوت والصورة.</p><a class="btn lime big" href="rihla.html" data-trip>ادخل الرحلة</a></div><ol class="mini" id="mini"></ol></div></section>
+
+<section id="plan"><div class="wrap"><div class="head"><h2>خريطة البرنامج</h2><p>ثمانية محاور تنطلق من تيارت. أدر الخريطة واختر ما يهمّك. المجلس هيئة استشارية: دور العضو يسمع، يقترح ويتابع.</p></div>
+  <div class="two"><div class="stage mint" id="mapStage" role="group" aria-label="محاور البرنامج على الخريطة"></div><div class="side"><div id="axis" aria-live="polite">
+      <div class="axTop"><button class="nav3" type="button" data-go="-1" aria-label="المحور السابق">›</button><span id="axN"></span><button class="nav3" type="button" data-go="1" aria-label="المحور التالي">‹</button></div>
+      <h3 id="axT"></h3><p id="axD"></p><h4>ما أقترحه</h4><ul id="axP"></ul>
+      <div class="row"><button class="btn lime" type="button" id="axAdd"></button><a class="btn ghost" id="axMore" href="#recycle">شاهد المشروع</a></div>
+    </div></div></div><div class="plate msg">
+    <div><h3>أولوياتك الثلاث</h3><ol id="picked"></ol></div>
+    <div><label for="commune">بلديتك</label><input id="commune" maxlength="40" autocomplete="address-level2" placeholder="مثلا: وادي ليلي"><label for="idea">مشكل ولا فكرة تحب توصلها</label><textarea id="idea" rows="2" maxlength="400"></textarea></div>
+    <div><a class="btn lime big" id="send" target="_blank" rel="noopener">ابعثها لأحمد على واتساب</a><p class="tiny" id="sendNote"></p></div>
+  </div>
+</div></section>
+
+<section id="ai" class="gh"><div class="wrap"><div class="head"><h2>مهارات الذكاء الاصطناعي</h2><p>مقترح ورشات تطبيقية في دور الشباب. اختر نموذجًا وشاهد ما يفتحه لك.</p></div>
+  <div class="two rev"><div class="side"><div class="flow" id="mod" aria-live="polite"><h3 id="mN"></h3><p id="mA"></p><p class="idea"><b>المهارة:</b> <span id="mS"></span></p><p class="idea"><b>فرصة مشروع:</b> <span id="mJ"></span></p></div><a class="btn main big" id="aiGo" target="_blank" rel="noopener">يهمّني التكوين</a></div><div class="stage deepg" id="aiStage" role="group" aria-label="أهم نماذج الذكاء الاصطناعي"></div></div><ol class="path"><li><b>الأساسيات</b>كيف تسأل، وكيف تتحقق من الجواب</li><li><b>الإنتاج</b>نصوص وصور وفيديو</li><li><b>البناء</b>مواقع وتطبيقات</li><li><b>المشروع</b>خدمة تقدّمها وتعيش منها</li></ol><div class="maker"><h3>صناعة المحتوى بمساعدة الذكاء الاصطناعي</h3>
+  <article class="tool"><img src="img/tool-ae.webp" width="256" height="256" alt="شعار After Effects" loading="lazy"><div><h4><bdi>After Effects</bdi></h4><ul><li>تحريك النصوص والشعارات من الصفر.</li><li>كتابة السكربت وخطة المشاهد بالذكاء الاصطناعي.</li><li>المشروع: فيديو إعلاني قصير لمحل أو جمعية.</li></ul></div></article>
+  <article class="tool"><img src="img/tool-ps.webp" width="256" height="256" alt="شعار Photoshop" loading="lazy"><div><h4><bdi>Photoshop</bdi></h4><ul><li>تصميم المنشورات والصور المصغّرة.</li><li>عزل الخلفيات وتوليد العناصر بالذكاء الاصطناعي.</li><li>المشروع: هوية بصرية كاملة لصفحة أو مشروع صغير.</li></ul></div></article>
+  <article class="tool app"><img src="img/tool-gp.webp" width="256" height="256" alt="شعار Google Play" loading="lazy"><div><h4>تصميم التطبيقات وطريقة نشرها</h4><p>من الفكرة إلى متجر <bdi>Google Play</bdi>، من تجربة أحمد في نشر تطبيقاته.</p><ol class="pub"><li><b>الفكرة</b>مشكل حقيقي وحل بسيط</li><li><b>التصميم</b>رسم الشاشات والأيقونة</li><li><b>البناء</b>برمجة بمساعدة الذكاء الاصطناعي</li><li><b>التجربة</b>اختبار مع أشخاص حقيقيين</li><li><b>النشر</b>حساب مطوّر، صور ووصف، ثم المراجعة</li></ol></div></article></div></div></section>
+
+<section id="recycle"><div class="wrap"><div class="head"><h2>نفايات اليوم، مشروعك غدًا</h2><p>الرسكلة مشروع مصغّر يشغّل الشباب وينظّف الأحياء. وأحمد مفتش رئيسي للنظافة والبيئة، يعرف الميدان من الداخل.</p></div>
+  <div class="two"><div class="stage sand" id="recStage" role="group" aria-label="أنواع النفايات القابلة للرسكلة"></div><div class="side"><div class="flow" id="flow" aria-live="polite"><h3 id="wN"></h3><div class="steps3"><p><b>تدخل</b><span id="wA"></span></p><i aria-hidden="true"></i><p><b>تخرج</b><span id="wB"></span></p></div><p class="idea"><b>فكرة المشروع:</b> <span id="wJ"></span></p>
+      </div><div class="facts"><p><strong>10%</strong>فقط من نفايات الجزائر تُسترجع</p><p><strong>54%</strong>من نفايات البيوت عضوية</p></div>
+      <p class="tiny">رقمان تقريبيان من <a href="https://www.aljazeera.net/video/2026/12/21/%d8%b4%d8%a8%d8%a7%d8%a8-%d8%ac%d8%b2%d8%a7%d8%a6%d8%b1%d9%8a%d9%88%d9%86-%d9%8a%d8%ad%d9%88%d9%84%d9%88%d9%86-%d8%a7%d9%84%d9%86%d9%81%d8%a7%d9%8a%d8%a7%d8%aa-%d8%a5%d9%84%d9%89" target="_blank" rel="noopener">تقرير للجزيرة، ديسمبر 2026</a></p>
+      <a class="btn main big" id="recGo" target="_blank" rel="noopener">عندي فكرة رسكلة</a></div></div><ol class="path"><li><b>الجمع</b>من البيوت والمحلات ونقاط الحي</li><li><b>الفرز</b>كل مادة وحدها، بشروط السلامة</li><li><b>التحويل</b>غسل وطحن وكبس وتسميد</li><li><b>البيع</b>لمؤسسات الاسترجاع والفلاحين</li></ol></div></section>
+
+<section id="apps3" class="lh"><div class="wrap"><div class="head"><h2>تطبيقات من تصميمه</h2><p>أدر العجلة لتتعرّف على كل واحد.</p></div><div class="stage white" id="appStage" role="group" aria-label="تطبيقات أحمد"></div><div class="appbar"><p class="appNow" id="appNow" aria-live="polite"></p><a class="btn main big" href="https://play.google.com/store/apps/developer?id=Ahmed+Aro" target="_blank" rel="noopener">تطبيقاته على Google Play</a></div></div></section>
+
+<section id="store"><div class="wrap cine shop"><div class="shopPic"><img src="img/dragon.webp" alt="تنين ثلاثي الأبعاد من تصميم أحمد" loading="lazy"></div><div><img class="shopLogo" src="img/app-fab.webp" width="110" height="110" alt="شعار RedOneDZ" loading="lazy"><h2><bdi>RedOneDZ</bdi></h2><p class="sub">متجر أحمد لمجسّمات الألعاب ثلاثية الأبعاد على Fab، المتجر العالمي للمجسّمات. مستقل عن تطبيقاته.</p><a class="btn main big" id="storeGo" target="_blank" rel="noopener" hidden>ادخل المتجر</a></div></div></section>
+
+<section id="film"><div class="wrap cine"><div class="screen"><video id="vid" src="media/film.mp4" poster="media/poster.jpg" controls playsinline preload="none"></video></div><div><h2>تعرّف عليه في دقيقتين</h2><p class="sub">يقدّمه سعيد محمد أمين. اختر الجزء الذي يهمّك.</p><ol id="chapters"></ol></div></div></section>
+
+<section id="check" class="reg0"><div class="wrap"><div class="head"><h2>التسجيل والتصويت</h2><p>افحص أهليتك في دقيقة، أو خلّي مساعد التسجيل يمشي معك خطوة بخطوة.</p><button class="btn main big" type="button" data-help>افتح مساعد التسجيل</button></div><div class="reg"><div class="side quiz" id="quiz"><div class="bar" aria-hidden="true"><i></i></div><div id="q" aria-live="polite"></div></div>
+  <div class="side when" id="dates"><div class="vote" role="timer"><p data-vt></p><ol data-vc></ol></div><h3>المواعيد</h3><ol class="line" id="line"></ol></div></div></div></section>
+
+<section id="card"><div class="wrap cine c2"><div class="cardForm"><h2>انشر بطاقتك</h2><p class="sub">اكتب اسمك وشاركها مع أصحابك.</p><div class="seg" role="group" aria-label="نوع البطاقة"><button type="button" data-k="reg" aria-pressed="true">أنا سجّلت</button><button type="button" data-k="sup" aria-pressed="false">ندعم أحمد</button></div>
+    <label for="cname">اسمك</label><input id="cname" maxlength="24" autocomplete="name" placeholder="اكتب اسمك">
+    <div class="row"><button class="btn main big" id="share" type="button">شارك البطاقة</button><a class="btn soft big" id="dl" download="sawti-youssal.jpg">حفظ الصورة</a></div>
+    <p class="tiny" id="cardNote">على الهاتف تقدر تضغط مطوّلًا على الصورة لحفظها.</p></div><div class="holo"><img id="out" alt="معاينة بطاقة المشاركة" width="1080" height="1350"><i></i></div></div></section>
+
+<section id="faq"><div class="wrap fq"><h2>أسئلة تتكرّر</h2><div class="faq">
+    <details><summary>هل التصويت عبر الإنترنت؟</summary><p>لا. التسجيل عبر الإنترنت، أما التصويت فحضوري: تحضر بنفسك يوم السبت 23 جانفي 2027.</p></details>
+    <details><summary>ما سجّلتش في الوقت، نقدر نصوّت؟</summary><p>لا. التسجيل المسبق شرط، وآخر أجل هو الاثنين 4 جانفي 2027 على 23:59.</p></details>
+    <details><summary>كيفاش يتم اختيار ممثلي تيارت؟</summary><p>على مرحلتين: ندوة شباب البلدية يوم 23 جانفي، ثم ندوة شباب الولاية يوم 6 فيفري 2027.</p></details>
+    <details><summary>حصلت في التسجيل، واش ندير؟</summary><p>ابعث لأحمد على واتساب 06 70 29 08 48 واشرح الخطوة التي توقفت فيها. لا ترسل كلمة السر أو رمز التأكيد لأي شخص.</p></details>
+  </div>
+
+  </div></section>
+<section id="contact"><div class="wrap"><div class="head"><h2>اتصل بي</h2><p>سؤال، اقتراح أو مشكل في بلديتك؟ اختر الطريق الأسهل لك.</p></div><ul class="con">
+<li><a href="https://wa.me/213670290848" target="_blank" rel="noopener" style="--c:#12b84f"><img src="img/ic-wa.webp" width="256" height="256" alt="" loading="lazy"><b>واتساب</b><span dir="ltr">06 70 29 08 48</span></a></li>
+<li><a href="https://www.facebook.com/61597943584660" target="_blank" rel="noopener" style="--c:#1468f0"><img src="img/ic-fb.webp" width="256" height="256" alt="" loading="lazy"><b>صفحة المترشح</b><span>على فايسبوك</span></a></li>
+<li><a href="https://www.facebook.com/ahmed.aro" target="_blank" rel="noopener" style="--c:#0a4fc4"><img src="img/ic-me.webp" width="256" height="256" alt="" loading="lazy"><b>حسابي الشخصي</b><span dir="ltr">Ahmed Aro</span></a></li></ul></div></section>
+</main>
+<footer class="green"><div class="wrap"><div class="end"><div><h2>خلّي صوتك يوصل</h2><div class="row"><a class="btn lime big" href="#check">سجّل الآن</a><button class="btn soft big" type="button" id="dropB">ألقِ ورقتك في الصندوق</button></div></div><div class="stage deepg" id="boxStage" aria-hidden="true"></div></div><p class="tiny">موقع حملة شخصي للمترشح جيلالي أحمد، وليس موقعًا رسميًا للمجلس الأعلى للشباب. المرجع في المواعيد والشروط هو <a href="https://election.csj.gov.dz/" target="_blank" rel="noopener">المنصة الرسمية</a>.</p><p class="hits" data-visits hidden><span></span><b dir="ltr"></b></p></div></footer>
+<div class="dock"><span id="dockTxt"></span><a class="btn main" id="dockCta" href="#check">سجّل</a></div>
+<canvas id="fxc" aria-hidden="true"></canvas><div class="sprog" aria-hidden="true"><i></i></div>
+<div class="doors" id="doors" aria-hidden="true"><i></i><i></i></div>
+<script src="data.js"></script><script src="map.js"></script><script src="scene.js"></script><script src="app.js"></script><script src="trans.js"></script><script src="helper.js"></script><script type="module" src="world.js"></script><script type="module" src="magic.js"></script><script src="fx.js"></script>
+</body></html>
