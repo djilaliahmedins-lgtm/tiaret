@@ -1,6 +1,7 @@
 // عالم الموقع ثلاثي الأبعاد: خلفية حيّة + مشاهد مربوطة بأقسام الصفحة
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {SVGLoader} from 'three/addons/loaders/SVGLoader.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,small=innerWidth<820;
@@ -15,7 +16,7 @@ const C={gold:'#d6a93f',lime:'#58b243',deep:'#0a4a2a',dark:'#062a18',white:'#f4f
 const mat=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.22,metalness:.25,clearcoat:1,clearcoatRoughness:.12,...o});
 const lime=mat(C.lime,{metalness:.45,roughness:.16,emissive:'#1f7a10',emissiveIntensity:.25}),deep=mat(C.deep,{metalness:.55}),white=mat(C.white,{metalness:.05}),red=mat(C.red),gold=mat('#e3b548',{metalness:.5,roughness:.24,emissive:'#6b4700',emissiveIntensity:.35}),chrome=gold;
 const mesh=(g,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);return o};
-const G=(...a)=>{const g=new THREE.Group();g.add(...a);return g};
+const G=(...a)=>{const g=new THREE.Group();if(a.length)g.add(...a);return g};
 const poly=(p,d=.3,b=.06)=>{const s=new THREE.Shape(p.map(([x,y])=>new THREE.Vector2(x,y)));const g=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:5,curveSegments:10});g.center();return g};
 const star=(r,k=.765)=>Array.from({length:16},(_,i)=>{const q=i%2?r*k:r,a=i*Math.PI/8;return[Math.sin(a)*q,Math.cos(a)*q]});
 const tor=(r,w,a=Math.PI*2)=>new THREE.TorusGeometry(r,w,16,72,a);
@@ -108,11 +109,17 @@ const icons=[
 
 /* ---------- مشروع الذكاء الاصطناعي: كرة عصبية حولها أهم النماذج ---------- */
 {const ico=new THREE.IcosahedronGeometry(1.55,2),V=[],u=new Set(),p=ico.attributes.position;for(let i=0;i<p.count;i++){const a=[p.getX(i),p.getY(i),p.getZ(i)],k=a.map(x=>x.toFixed(2)).join();if(!u.has(k)){u.add(k);V.push(new THREE.Vector3(...a))}}
- const lm=new THREE.LineBasicMaterial({color:'#e8c566',transparent:true,opacity:.55}),net=G(new THREE.LineSegments(new THREE.WireframeGeometry(ico),lm)),dots=new THREE.InstancedMesh(ball(.055,10),new THREE.MeshBasicMaterial({color:'#ffe08a'}),V.length),core=mesh(new THREE.IcosahedronGeometry(.78,0),mat('#6fd04e',{flatShading:true,metalness:.3,roughness:.1,emissive:'#1f6a12',emissiveIntensity:.6}));net.add(dots);dots.frustumCulled=false;
+ const lm=new THREE.LineBasicMaterial({color:'#e8c566',transparent:true,opacity:.55}),net=G(new THREE.LineSegments(new THREE.WireframeGeometry(ico),lm)),dots=new THREE.InstancedMesh(ball(.055,10),new THREE.MeshBasicMaterial({color:'#ffe08a'}),V.length),core=G();net.add(dots);dots.frustumCulled=false;
  const gm=[new THREE.IcosahedronGeometry(.62,0),new THREE.OctahedronGeometry(.7,0),new THREE.OctahedronGeometry(.62,1),new THREE.DodecahedronGeometry(.6,0),new THREE.TorusKnotGeometry(.38,.13,90,14),new THREE.TetrahedronGeometry(.78,0)],cl=['#f4efdd','#d6a93f','#5cc4e0','#5cb247','#e0483f','#f4efdd'];
  const items=window.MODELS.map(m=>{const t=tile(m.n,`img/ai-${m.n.toLowerCase()}.webp`,'#e9c25a');t.tick=T=>{t.o.rotation.x=Math.sin(T*.9)*.06};return t});
- const w=Wheel({stage:'aiStage',items,rad:3.6,y:-.35,tilt:.2,face:true,ev:'model',lift:1.3});w.g.add(net,core);net.position.y=core.position.y=1.15;net.position.z=core.position.z=-1.2;let k=0;addEventListener('model',()=>k=1);
- bind('aiStage',G(w.g),small?8.6:8.9,(t,dt,s)=>{w.update(t,dt,s);k*=Math.pow(.05,dt);net.rotation.set(t*.12,t*.2,0);core.rotation.set(-t*.4,t*.5,0);core.scale.setScalar(1+k*.35+Math.sin(t*2)*.04);lm.opacity=.4+k*.6;V.forEach((v,i)=>{M.position.copy(v);M.rotation.set(0,0,0);M.scale.setScalar(.6+.9*Math.pow(.5+.5*Math.sin(t*2.2+i*1.7),4)+k);M.updateMatrix();dots.setMatrixAt(i,M.matrix)});dots.instanceMatrix.needsUpdate=true})}
+ const w=Wheel({stage:'aiStage',items,rad:3.6,y:-.35,tilt:.2,face:true,ev:'model',lift:1.3});w.g.add(net,core);
+ /* شعار المجلس مجسّمًا في قلب الكرة */
+ fetch('img/mark.svg').then(q=>q.text()).then(s=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=628;c.height=780;c.getContext('2d').drawImage(im,0,0,628,780);const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=8;
+  const face=new THREE.MeshBasicMaterial({map:tx,toneMapped:false}),side=mat('#0b7a45',{metalness:.35}),back=mat('#ffffff',{metalness:.02,emissive:'#ffffff',emissiveIntensity:.35}),g=G();
+  for(const p of new SVGLoader().parse(s).paths)for(const sh of SVGLoader.createShapes(p)){const mk=(d,b)=>new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:true,bevelThickness:6,bevelSize:b,bevelSegments:3,curveSegments:6}),a=mk(60,2),u=a.attributes.uv,o=a.attributes.position;for(let i=0;i<u.count;i++)u.setXY(i,(o.getX(i)-30)/628,(o.getY(i)-30)/780);g.add(new THREE.Mesh(a,[face,side]));const e=new THREE.Mesh(mk(34,20),back);e.position.z=13;g.add(e)}
+  tx.flipY=false;g.children.forEach(m=>{m.position.x-=344;m.position.y-=420;m.position.z-=30});g.scale.set(.0027,-.0027,.0027);core.add(g)};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s.replace('<svg ','<svg width="628" height="780" '))});
+ net.position.y=core.position.y=1.7;net.position.z=core.position.z=-1.2;let k=0;addEventListener('model',()=>k=1);
+ bind('aiStage',G(w.g),small?8.6:8.9,(t,dt,s)=>{w.update(t,dt,s);k*=Math.pow(.05,dt);net.rotation.set(t*.12,t*.2,0);core.rotation.set(Math.sin(t*.7)*.08,Math.sin(t*.8)*.55+k*3,0);core.scale.setScalar(1+k*.2+Math.sin(t*2)*.03);lm.opacity=.4+k*.6;V.forEach((v,i)=>{M.position.copy(v);M.rotation.set(0,0,0);M.scale.setScalar(.6+.9*Math.pow(.5+.5*Math.sin(t*2.2+i*1.7),4)+k);M.updateMatrix();dots.setMatrixAt(i,M.matrix)});dots.instanceMatrix.needsUpdate=true})}
 
 /* ---------- 4. عجلة التطبيقات ---------- */
 {const items=window.APPS.map(a=>tile(a.n,`img/app-${a.i}.webp`));
